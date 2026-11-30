@@ -1,5 +1,10 @@
+
 package com.unpri.charactermanager.model;
 
+/**
+ * Class Character menyimpan data dan informasi karakter.
+ * Setiap karakter memiliki nama, role, level, HP, attack, dan mana.
+ */
 public class Character {
 
     private String name;
@@ -35,6 +40,7 @@ public class Character {
         this.mana = 0;
     }
 
+    // Mengambil nama karakter
     public String getName() {
         return name;
     }
@@ -43,6 +49,7 @@ public class Character {
         this.name = name;
     }
 
+    // Mengambil dan mengubah role karakter
     public CharacterType getType() {
         return type;
     }
@@ -51,6 +58,7 @@ public class Character {
         this.type = type;
     }
 
+    // Mengambil dan mengubah level karakter
     public int getLevel() {
         return level;
     }
@@ -61,6 +69,7 @@ public class Character {
         this.attack = 10 + (level - 1) * 5;
     }
 
+    // Mengambil dan mengubah HP
     public int getHitPoints() {
         return hitPoints;
     }
@@ -69,6 +78,7 @@ public class Character {
         this.hitPoints = hitPoints;
     }
 
+    // Mengambil dan mengubah attack
     public int getAttack() {
         return attack;
     }
@@ -77,6 +87,7 @@ public class Character {
         this.attack = attack;
     }
 
+    // Mengambil dan mengubah mana
     public int getMana() {
         return mana;
     }
@@ -91,10 +102,12 @@ public class Character {
         this.mana = mana;
     }
 
+    // Memeriksa apakah karakter masih hidup
     public boolean isAlive() {
         return hitPoints > 0;
     }
 
+    // Menampilkan informasi karakter
     @Override
     public String toString() {
         return "Character{name='" + name
