@@ -1,108 +1,59 @@
-# TP12 – Sprint #5: Dari Satu Kolom ke Layar Berstruktur
+# TP8 — Character Manager GUI dan Analisis MVC
 
-## Identitas Mahasiswa
-- **Nama:** Nicolia Esrwati Siallagan
-- **NIM:** 23303621279
-- **Kelas: 3 Pagi B
+## 1. Implementasi MainWindow
 
-## Deskripsi Tugas
-TP12 merupakan pengembangan aplikasi Character Manager dari versi sebelumnya menjadi versi v0.5. Pada tugas ini, tampilan aplikasi dikembangkan menggunakan beberapa Layout Manager agar lebih terstruktur, rapi, dan dapat menyesuaikan ukuran jendela.
+Pada TP8 ini, program Character Manager dikembangkan dari aplikasi berbasis console menjadi aplikasi berbasis GUI (*Graphical User Interface*) menggunakan Java Swing.
 
-## Tujuan
-1. Memahami penggunaan BorderLayout.
-2. Mengimplementasikan JScrollPane untuk daftar karakter.
-3. Menggunakan GridLayout dan BoxLayout.
-4. Memahami pengaruh perubahan ukuran JFrame terhadap komponen.
-5. Memisahkan bagian Model dan View sesuai konsep MVC.
+Class `MainWindow` menggunakan `JFrame` sebagai jendela utama aplikasi. Data karakter ditampilkan secara dinamis menggunakan perulangan (`for`), sehingga seluruh karakter yang tersimpan di dalam `CharacterManager` dapat ditampilkan secara otomatis tanpa harus menuliskan setiap karakter satu per satu.
 
-## Perubahan File
+Selain menampilkan daftar karakter, aplikasi juga dilengkapi dengan `JLabel` statistik yang menampilkan rata-rata level dari seluruh karakter. Nilai rata-rata tersebut dihitung berdasarkan data karakter yang dikelola oleh `CharacterManager`.
 
-| File | Perubahan |
-|---|---|
-| AppTheme.java | Menambahkan BG_STATUS, TEXT_MUTED, dan font monospace |
-| MainWindow.java | Mengubah tampilan menjadi v0.5 dengan empat wilayah BorderLayout |
-| Main.java | Menambahkan 8 karakter dengan variasi role dan level |
+Dengan adanya pengembangan ini, pengguna dapat melihat informasi karakter melalui tampilan grafis yang lebih mudah dipahami dibandingkan dengan versi console.
 
-## Implementasi Layout
+## 2. Screenshot Hasil Program
 
-Aplikasi Character Manager v0.5 menggunakan susunan berikut:
+Berikut merupakan dokumentasi hasil pengembangan aplikasi Character Manager pada TP8.
 
-- **NORTH:** Menampilkan header dan informasi statistik karakter.
-- **CENTER:** Menampilkan daftar kartu karakter menggunakan JScrollPane.
-- **EAST:** Menampilkan legenda role karakter menggunakan BoxLayout.
-- **SOUTH:** Menampilkan status aplikasi dan versi v0.5.
+**Screenshot sebelum penambahan data:**
 
-### Layout Manager yang Digunakan
-1. **BorderLayout:** Membagi tampilan utama menjadi beberapa wilayah.
-2. **GridLayout:** Menyusun kartu karakter dan panel statistik.
-3. **BoxLayout:** Menyusun legenda role secara vertikal.
-4. **JScrollPane:** Memungkinkan daftar karakter digulir ketika ruang tampilan tidak mencukupi.
+*(Masukkan gambar Screenshot 2026-10-23 165624.png di sini)*
 
-## Mini-Challenge
-Pada tugas ini saya menambahkan:
-- Status aplikasi di bagian bawah sebelah kiri.
-- Informasi versi aplikasi v0.5 di sebelah kanan.
-- Minimal 8 karakter dengan role dan level yang berbeda.
-- Panel statistik tambahan menggunakan GridLayout 2x2.
-- Tampilan level minimal 5 menggunakan warna emas dan font tebal.
+**Screenshot setelah penambahan data:**
 
-## Struktur Folder
+*(Masukkan gambar Screenshot 2026-10-23 165707.png di sini)*
 
-```text
-src/
-└── com/unpri/charactermanager/
-    ├── Main.java
-    ├── model/
-    │   ├── Character.java
-    │   ├── CharacterManager.java
-    │   └── CharacterType.java
-    └── view/
-        ├── AppTheme.java
-        └── MainWindow.java
-```
+Gambar hasil setelah penambahan data disimpan dengan nama `tp8-sesudah.png`.
 
-## Screenshot Hasil Implementasi
+## 3. Alur Data dan Konsep MVC
 
-### 1. Tampilan Awal
-Screenshot aplikasi ketika pertama kali dijalankan.
+Alur kerja program dimulai dari class `Main` yang bertugas membuat objek karakter dan memasukkan data tersebut ke dalam `CharacterManager`.
 
-![alt text](image-4.png)
+Selanjutnya, objek `CharacterManager` diberikan kepada `MainWindow` melalui constructor. `MainWindow` kemudian mengambil seluruh data karakter dan menampilkannya menggunakan perulangan.
 
-### 2. Tampilan Setelah Jendela Diperlebar
-Screenshot aplikasi ketika ukuran jendela diperbesar.
+Dalam penerapan konsep MVC (*Model-View-Controller*) pada program ini:
 
-![alt text](image-5.png)
+- **Model:** `CharacterManager` berperan mengelola kumpulan data karakter, sedangkan `Character` menyimpan informasi setiap karakter.
+- **View:** `MainWindow` berperan sebagai tampilan antarmuka yang menampilkan daftar karakter dan statistik rata-rata level kepada pengguna.
+- **Controller:** Pada implementasi sederhana ini, class `Main` mengatur pembuatan data dan proses penghubungan antara Model dan View.
 
-### 3. Tampilan Ketika Jendela Diperkecil
-Screenshot aplikasi ketika ukuran jendela diperkecil dan scrollbar digunakan.
+Dengan demikian, program telah menerapkan pemisahan tanggung jawab antara pengelolaan data dan tampilan aplikasi. Meskipun demikian, pada implementasi TP8 ini, `MainWindow` masih mengambil data secara langsung dari `CharacterManager`.
 
-![alt text](image-6.png)
+## 4. Karakter Baru
 
-## Analisis Perubahan Ukuran Jendela
+Pada pengembangan TP8, terdapat tiga karakter baru yang ditambahkan ke dalam program, yaitu:
 
-| Kondisi | Prediksi | Hasil |
-|---|---|---|
-| Jendela diperbesar | Area CENTER bertambah luas | Daftar karakter mendapat ruang lebih besar |
-| Jendela diperkecil | Area CENTER menjadi lebih sempit | Scrollbar membantu melihat daftar karakter |
-| Ukuran jendela normal | Semua wilayah terlihat | Header, daftar, legenda, dan status bar tampil |
+| Nama | Tipe | Level | Keterangan |
+|---|---|---|---|
+| Necro | ASSASSIN | Default | Memiliki tipe karakter Assassin dengan mana sebesar 50. |
+| Luna | MAGE | 5 | Karakter penyihir dengan level 5. |
+| Boris | WARRIOR | 4 | Karakter petarung dengan level 4 dan HP 180. |
 
-## Alasan Pemilihan Layout
+Selain ketiga karakter baru tersebut, program juga tetap menampilkan tiga karakter awal, yaitu Arthur, Merlin, dan Robin.
 
-Saya menggunakan BorderLayout karena dapat membagi jendela menjadi beberapa bagian sesuai fungsinya. GridLayout dipilih untuk panel statistik karena dapat menyusun empat informasi secara teratur. BoxLayout digunakan pada legenda role agar setiap role tersusun secara vertikal dan mudah dibaca.
+Dengan demikian, aplikasi menampilkan enam karakter yang terdiri dari tiga karakter awal dan tiga karakter tambahan.
 
-Saya tidak menggunakan FlowLayout untuk panel statistik karena susunan yang dihasilkan tidak membentuk tampilan 2x2 secara konsisten. Dengan kombinasi beberapa Layout Manager, tampilan aplikasi menjadi lebih terstruktur.
+## 5. Link Analisis GUI dan MVC
 
-## Pemisahan MVC
+Dokumen analisis lengkap Bagian D dapat diakses melalui Google Docs berikut:
 
-Pada aplikasi ini, package model digunakan untuk mengelola data karakter, sedangkan package view digunakan untuk mengatur tampilan aplikasi menggunakan Java Swing.
-
-Dengan menerapkan konsep MVC, perubahan tampilan dapat dilakukan tanpa harus mengubah struktur data pada Model.
-
-## Kesimpulan
-
-Melalui TP12 ini, saya memahami cara menggunakan beberapa Layout Manager dalam Java Swing. Saya juga belajar membuat tampilan aplikasi yang dapat menyesuaikan ukuran jendela serta menggunakan JScrollPane untuk menampilkan daftar karakter.
-
-Selain itu, saya memahami pentingnya pemisahan Model dan View agar program lebih terstruktur dan mudah dikembangkan.
-
-## Link Dokumentasi
-Google Docs: https://docs.google.com/document/d/1GBHzgEpiXD_ImYjiUwQYhej5cCTAkzlhoFSozl__tug/edit?usp=sharing
+**[Dokumen Analisis GUI dan MVC – Bagian D](https://docs.google.com/document/d/1e4WSpcUuLrjbcymYySnkJd_caUBpeygr76uJX331IHs/edit?usp=sharing)**
