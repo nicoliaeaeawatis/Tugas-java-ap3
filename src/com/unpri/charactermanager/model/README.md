@@ -1,89 +1,57 @@
-<<<<<<< HEAD
-Character Manager — TP3 (Java Visual SIH-6406)
+TP10 – AppTheme & MainWindow v0.4
+A. Implementasi Tema
+Pada TP10 dilakukan pengembangan tampilan aplikasi menggunakan class AppTheme.java.
 
-## Deskripsi
+Class AppTheme digunakan untuk mengatur warna, font, dan border agar tampilan aplikasi lebih terstruktur dan konsisten.
 
-Character Manager adalah program Java sederhana untuk mengelola data karakter menggunakan konsep Object-Oriented Programming (OOP). Program ini menerapkan class, constructor, enum, encapsulation, serta fitur tambahan berupa mana dan pengecekan status hidup karakter.
+Implementasi tema meliputi:
 
-## Screenshot Output
+Warna kartu berdasarkan role karakter.
+Font untuk judul dan informasi karakter.
+Border pada setiap kartu karakter.
+Warna emas untuk karakter dengan level minimal 5.
+B. Screenshot Sebelum dan Sesudah
+1. Sebelum – MainWindow v0.3
 
-!![alt text](image.png)(output.png)
-=======
-# TP8 — Character Manager GUI dan Analisis MVC
+![alt text](image-4.png).
 
-## 1. Implementasi MainWindow
+alt text
 
-Pada TP8 ini, program Character Manager dikembangkan dari aplikasi berbasis console menjadi aplikasi berbasis GUI (*Graphical User Interface*) menggunakan Java Swing.
+2. Sesudah – MainWindow v0.4
 
-Class `MainWindow` menggunakan `JFrame` sebagai jendela utama aplikasi. Data karakter ditampilkan secara dinamis menggunakan perulangan (`for`), sehingga seluruh karakter yang tersimpan di dalam `CharacterManager` dapat ditampilkan secara otomatis tanpa harus menuliskan setiap karakter satu per satu.
+![alt text](image-7.png)
 
-Selain menampilkan daftar karakter, aplikasi juga dilengkapi dengan `JLabel` statistik yang menampilkan rata-rata level dari seluruh karakter. Nilai rata-rata tersebut dihitung berdasarkan data karakter yang dikelola oleh `CharacterManager`.
+C. Mini-Challenge
+Pada mini-challenge, karakter dengan level 5 atau lebih akan memiliki teks berwarna emas dan menggunakan font tebal.
 
-Dengan adanya pengembangan ini, pengguna dapat melihat informasi karakter melalui tampilan grafis yang lebih mudah dipahami dibandingkan dengan versi console.
+Batas level disimpan dalam konstanta bernama GOLD_LEVEL_LIMIT agar lebih mudah diubah dan dikelola.
 
-## 2. Screenshot Hasil Program
+D. Properti Tambahan
+Dua properti tambahan yang diterapkan:
 
-Berikut merupakan dokumentasi hasil pengembangan aplikasi Character Manager pada TP8.
+Tooltip Karakter
 
-**Screenshot sebelum penambahan data:**
+Tooltip menampilkan informasi HP, Attack, dan Mana ketika kursor diarahkan ke kartu karakter. Fitur ini membantu pengguna melihat informasi karakter dengan lebih mudah.
 
-*(Masukkan gambar Screenshot 2026-10-23 165624.png di sini)*
+Karakter Level 1 Dinonaktifkan
 
-**Screenshot setelah penambahan data:**
->>>>>>> sprint-4-layout
+Karakter yang masih berada di level 1 dibuat berbeda secara visual menggunakan setEnabled(false). Tujuannya untuk membedakan karakter yang masih berada pada level awal.
 
-*(Masukkan gambar Screenshot 2026-10-23 165707.png di sini)*
+E. Pemisahan Tampilan dan Model
+Warna, font, dan border disimpan di dalam AppTheme, bukan di class Character. Hal ini dilakukan agar class Model hanya bertanggung jawab menyimpan dan mengelola data karakter, sedangkan pengaturan tampilan menjadi tanggung jawab View.
 
-<<<<<<< HEAD
-```text
-CharacterManager/
-├── README.md
-├── output.png
-└── src/
-    ├── Main.java
-    └── com/
-        └── unpri/
-            └── charactermanager/
-                └── model/
-                    ├── Character.java
-                    └── CharacterType.java
-```
+Dengan pemisahan ini, tampilan aplikasi dapat diubah tanpa harus mengubah struktur data karakter.
 
-https://docs.google.com/document/d/1KItXMR23LWpFIc2pxm6GX3PtGBmMKYAsuRWfwW_jIm0/edit?usp=sharing
-=======
-Gambar hasil setelah penambahan data disimpan dengan nama `tp8-sesudah.png`.
+F. Analisis TP10
+Dokumen analisis mengenai JavaBeans, getter dan setter, komponen Swing, pengaturan ukuran komponen, logical font, deriveFont(), serta penerapan prinsip MVC dapat dilihat melalui Google Docs berikut:
 
-## 3. Alur Data dan Konsep MVC
+Link Google Docs: https://docs.google.com/document/d/11kpDhQr3-Aafkd5seRJeqxDzZNPjUQwU1N-SBjd2iWI/edit?usp=sharing
 
-Alur kerja program dimulai dari class `Main` yang bertugas membuat objek karakter dan memasukkan data tersebut ke dalam `CharacterManager`.
-
-Selanjutnya, objek `CharacterManager` diberikan kepada `MainWindow` melalui constructor. `MainWindow` kemudian mengambil seluruh data karakter dan menampilkannya menggunakan perulangan.
-
-Dalam penerapan konsep MVC (*Model-View-Controller*) pada program ini:
-
-- **Model:** `CharacterManager` berperan mengelola kumpulan data karakter, sedangkan `Character` menyimpan informasi setiap karakter.
-- **View:** `MainWindow` berperan sebagai tampilan antarmuka yang menampilkan daftar karakter dan statistik rata-rata level kepada pengguna.
-- **Controller:** Pada implementasi sederhana ini, class `Main` mengatur pembuatan data dan proses penghubungan antara Model dan View.
-
-Dengan demikian, program telah menerapkan pemisahan tanggung jawab antara pengelolaan data dan tampilan aplikasi. Meskipun demikian, pada implementasi TP8 ini, `MainWindow` masih mengambil data secara langsung dari `CharacterManager`.
-
-## 4. Karakter Baru
-
-Pada pengembangan TP8, terdapat tiga karakter baru yang ditambahkan ke dalam program, yaitu:
-
-| Nama | Tipe | Level | Keterangan |
-|---|---|---|---|
-| Necro | ASSASSIN | Default | Memiliki tipe karakter Assassin dengan mana sebesar 50. |
-| Luna | MAGE | 5 | Karakter penyihir dengan level 5. |
-| Boris | WARRIOR | 4 | Karakter petarung dengan level 4 dan HP 180. |
-
-Selain ketiga karakter baru tersebut, program juga tetap menampilkan tiga karakter awal, yaitu Arthur, Merlin, dan Robin.
-
-Dengan demikian, aplikasi menampilkan enam karakter yang terdiri dari tiga karakter awal dan tiga karakter tambahan.
-
-## 5. Link Analisis GUI dan MVC
-
-Dokumen analisis lengkap Bagian D dapat diakses melalui Google Docs berikut:
-
-**[Dokumen Analisis GUI dan MVC – Bagian D](https://docs.google.com/document/d/1e4WSpcUuLrjbcymYySnkJd_caUBpeygr76uJX331IHs/edit?usp=sharing)**
->>>>>>> sprint-4-layout
+Teknologi yang Digunakan
+Java
+Java Swing
+Visual Studio Code
+JDK
+Git dan GitHub
+Kesimpulan
+Melalui TP10, saya mempelajari cara mengatur tema aplikasi menggunakan AppTheme dan menerapkannya pada MainWindow. Saya juga memahami pentingnya pemisahan antara Model dan View dalam konsep MVC. Dengan adanya pengaturan tema terpusat, kode tampilan menjadi lebih rapi, konsisten, dan mudah dikembangkan.

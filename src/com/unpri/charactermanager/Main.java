@@ -1,21 +1,17 @@
+
 package com.unpri.charactermanager;
 
 import com.unpri.charactermanager.model.Character;
-<<<<<<< HEAD
 import com.unpri.charactermanager.model.CharacterType;
-=======
 import com.unpri.charactermanager.model.CharacterManager;
-import com.unpri.charactermanager.model.CharacterType;
 import com.unpri.charactermanager.view.MainWindow;
 
 import javax.swing.SwingUtilities;
->>>>>>> sprint-4-layout
 
 public class Main {
 
     public static void main(String[] args) {
 
-<<<<<<< HEAD
         Character hero1 = new Character(
             "Arthur", CharacterType.WARRIOR
         );
@@ -76,38 +72,38 @@ public class Main {
                 "Validasi berhasil: " + e.getMessage()
             );
         }
-=======
+
         CharacterManager manager = new CharacterManager();
 
         // Menambahkan data karakter
         manager.addCharacter(
-                new Character("Arjuna", CharacterType.WARRIOR, 5, 150, 30)
+            new Character("Arjuna", CharacterType.WARRIOR, 5, 150, 30)
         );
 
         manager.addCharacter(
-                new Character("Merlin", CharacterType.MAGE, 8, 180, 40)
+            new Character("Merlin", CharacterType.MAGE, 8, 180, 40)
         );
 
         manager.addCharacter(
-                new Character("Athena", CharacterType.WARRIOR, 12, 220, 50)
+            new Character("Athena", CharacterType.WARRIOR, 12, 220, 50)
         );
 
         manager.addCharacter(
-                new Character("Legolas", CharacterType.ARCHER, 15, 250, 60)
+            new Character("Legolas", CharacterType.ARCHER, 15, 250, 60)
         );
 
         manager.addCharacter(
-                new Character("Kage", CharacterType.ASSASSIN, 20, 300, 70)
+            new Character("Kage", CharacterType.ASSASSIN, 20, 300, 70)
         );
 
         manager.addCharacter(
-                new Character("Saitama", CharacterType.WARRIOR, 50, 600, 100)
+            new Character("Saitama", CharacterType.WARRIOR, 50, 600, 100)
         );
 
         // Menjalankan GUI
         SwingUtilities.invokeLater(() -> {
             new MainWindow(manager);
         });
->>>>>>> sprint-4-layout
     }
 }
+                                                                                    
