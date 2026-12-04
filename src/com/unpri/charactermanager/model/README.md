@@ -1,57 +1,98 @@
-TP10 – AppTheme & MainWindow v0.4
-A. Implementasi Tema
-Pada TP10 dilakukan pengembangan tampilan aplikasi menggunakan class AppTheme.java.
+# TP14 – Character Manager v0.6
+## Implementasi Form Input dan Validasi Data
 
-Class AppTheme digunakan untuk mengatur warna, font, dan border agar tampilan aplikasi lebih terstruktur dan konsisten.
+### 1. Deskripsi Project
 
-Implementasi tema meliputi:
+Pada TP14 ini, aplikasi Character Manager dikembangkan dengan menambahkan fitur form input karakter dan validasi data. Pengguna dapat menambahkan karakter melalui tampilan GUI menggunakan Java Swing.
 
-Warna kartu berdasarkan role karakter.
-Font untuk judul dan informasi karakter.
-Border pada setiap kartu karakter.
-Warna emas untuk karakter dengan level minimal 5.
-B. Screenshot Sebelum dan Sesudah
-1. Sebelum – MainWindow v0.3
+Form input terdiri dari:
+- **Nama Karakter:** menggunakan JTextField.
+- **Role:** menggunakan JComboBox untuk memilih jenis karakter.
+- **Level:** menggunakan JSpinner dengan rentang nilai 1–99.
+- **Tombol Tambah Karakter:** untuk menyimpan karakter ke dalam daftar.
 
-![alt text](image-4.png).
+Validasi dilakukan agar data yang dimasukkan sesuai dengan ketentuan sebelum disimpan ke dalam CharacterManager.
 
-alt text
+### 2. Implementasi Validasi
 
-2. Sesudah – MainWindow v0.4
+Validasi dibagi menjadi dua bagian, yaitu:
 
-![alt text](image-7.png)
+**A. Validasi pada View**
 
-C. Mini-Challenge
-Pada mini-challenge, karakter dengan level 5 atau lebih akan memiliki teks berwarna emas dan menggunakan font tebal.
+Validasi pada CharacterFormPanel dilakukan untuk memeriksa input pengguna sebelum karakter dibuat. Beberapa pemeriksaan yang dilakukan:
+- Nama karakter tidak boleh kosong.
+- Nama karakter maksimal 20 karakter.
+- Nama hanya boleh menggunakan huruf, angka, dan spasi.
+- Nama karakter tidak boleh sama dengan karakter yang sudah ada.
+- Nama tidak boleh menggunakan dua spasi secara berurutan.
 
-Batas level disimpan dalam konstanta bernama GOLD_LEVEL_LIMIT agar lebih mudah diubah dan dikelola.
+Jika input tidak sesuai, aplikasi menampilkan pesan kesalahan pada form dan memberikan tanda berupa border berwarna merah.
 
-D. Properti Tambahan
-Dua properti tambahan yang diterapkan:
+**B. Validasi pada Model**
 
-Tooltip Karakter
+Validasi pada Character.java dilakukan untuk memastikan data karakter tetap benar meskipun dibuat dari bagian program lain, bukan hanya melalui form.
 
-Tooltip menampilkan informasi HP, Attack, dan Mana ketika kursor diarahkan ke kartu karakter. Fitur ini membantu pengguna melihat informasi karakter dengan lebih mudah.
+Aturan validasi model:
+- Nama karakter tidak boleh kosong.
+- Role tidak boleh bernilai null.
+- Level harus berada pada rentang 1–99.
+- Karakter dengan role MAGE memiliki level maksimal 60.
+- Jumlah karakter yang dapat disimpan dibatasi maksimal 20 karakter melalui CharacterManager.
 
-Karakter Level 1 Dinonaktifkan
+### 3. Pengujian Validasi
 
-Karakter yang masih berada di level 1 dibuat berbeda secara visual menggunakan setEnabled(false). Tujuannya untuk membedakan karakter yang masih berada pada level awal.
+| No. | Input / Kondisi | Hasil yang Diharapkan | Lapisan |
+|---|---|---|---|
+| 1 | Nama kosong | Ditolak dan muncul pesan kesalahan | View |
+| 2 | Nama lebih dari 20 karakter | Ditolak | View |
+| 3 | Nama menggunakan simbol @ | Ditolak | View |
+| 4 | Nama karakter sudah digunakan | Ditolak | View dan Model |
+| 5 | Nama menggunakan dua spasi berurutan | Ditolak | View |
+| 6 | Role MAGE dengan level 70 | Ditolak karena maksimal level MAGE adalah 60 | Model |
+| 7 | Role WARRIOR dengan level 99 | Diterima | Model |
+| 8 | Menambahkan karakter ke-21 | Ditolak karena batas maksimal 20 karakter | Model |
 
-E. Pemisahan Tampilan dan Model
-Warna, font, dan border disimpan di dalam AppTheme, bukan di class Character. Hal ini dilakukan agar class Model hanya bertanggung jawab menyimpan dan mengelola data karakter, sedangkan pengaturan tampilan menjadi tanggung jawab View.
+### 4. Dokumentasi Tampilan Program
 
-Dengan pemisahan ini, tampilan aplikasi dapat diubah tanpa harus mengubah struktur data karakter.
+**A. Validasi Nama Kosong**
 
-F. Analisis TP10
-Dokumen analisis mengenai JavaBeans, getter dan setter, komponen Swing, pengaturan ukuran komponen, logical font, deriveFont(), serta penerapan prinsip MVC dapat dilihat melalui Google Docs berikut:
+Masukkan data tanpa mengisi nama karakter. Aplikasi akan menampilkan pesan bahwa nama karakter wajib diisi.
 
-Link Google Docs: https://docs.google.com/document/d/11kpDhQr3-Aafkd5seRJeqxDzZNPjUQwU1N-SBjd2iWI/edit?usp=sharing
+![Screenshot validasi nama kosong]![alt text](<WhatsApp Image 2026-12-04 at 15.39.28.jpeg>)
 
-Teknologi yang Digunakan
-Java
-Java Swing
-Visual Studio Code
-JDK
-Git dan GitHub
-Kesimpulan
-Melalui TP10, saya mempelajari cara mengatur tema aplikasi menggunakan AppTheme dan menerapkannya pada MainWindow. Saya juga memahami pentingnya pemisahan antara Model dan View dalam konsep MVC. Dengan adanya pengaturan tema terpusat, kode tampilan menjadi lebih rapi, konsisten, dan mudah dikembangkan.
+**B. Validasi Nama Duplikat**
+
+Masukkan nama karakter yang sudah pernah ditambahkan. Aplikasi akan menolak data tersebut karena nama karakter sudah digunakan.
+
+![Screenshot validasi nama duplikat]![alt text](<WhatsApp Image 2026-12-04 at 15.39.51.jpeg>)
+
+**C. Berhasil Menambahkan Karakter**
+
+Masukkan nama, role, dan level yang sesuai. Setelah tombol Tambah Karakter ditekan, karakter akan muncul pada daftar karakter di bagian bawah aplikasi.
+
+![Screenshot karakter berhasil ditambahkan]![alt text](<WhatsApp Image 2026-12-04 at 15.39.51-1.jpeg>)
+
+### 5. Integrasi dengan MainWindow
+
+CharacterFormPanel diintegrasikan ke dalam MainWindow agar pengguna dapat menambahkan karakter langsung melalui aplikasi.
+
+Setelah karakter berhasil ditambahkan, method refreshList() dipanggil untuk memperbarui daftar karakter. Method revalidate() dan repaint() digunakan agar perubahan tampilan langsung terlihat.
+
+### 6. Catatan Implementasi
+
+Pada versi ini masih terdapat beberapa kompromi sementara:
+1. ActionListener digunakan secara langsung untuk menangani tombol tambah karakter agar proses input lebih sederhana.
+2. CharacterFormPanel masih memanggil CharacterManager secara langsung untuk melakukan pengecekan nama dan menambahkan karakter.
+
+Kedua hal tersebut masih dapat dikembangkan pada pertemuan berikutnya dengan pemisahan tanggung jawab yang lebih baik, misalnya menggunakan Controller agar pengelolaan event dan proses bisnis lebih terstruktur.
+
+### 7. Kesimpulan
+
+Melalui TP14 ini, aplikasi Character Manager memiliki fitur form input dan validasi data. Validasi dibagi menjadi View dan Model agar data yang disimpan tetap sesuai aturan. Selain itu, daftar karakter dapat diperbarui secara langsung setelah pengguna berhasil menambahkan karakter.
+
+### 8. Dokumentasi Google Docs
+
+Link pembahasan dan analisis AP18:
+
+https://docs.google.com/document/d/1hIMmSSn4uo2n1PuRwLe7a4Gma9fSLlcUfHPRj8KDYeY/edit?usp=sharing
+
