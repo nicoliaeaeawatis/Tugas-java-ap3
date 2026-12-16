@@ -22,6 +22,7 @@ public class MainWindow extends JFrame {
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 
         setLayout(new BorderLayout());
+        getContentPane().setBackground(AppTheme.BACKGROUND);
 
         // JUDUL
         JLabel titleLabel = new JLabel(
@@ -29,13 +30,14 @@ public class MainWindow extends JFrame {
                 SwingConstants.CENTER
         );
 
-        titleLabel.setFont(
-                new Font("Arial", Font.BOLD, 20)
-        );
-
+        titleLabel.setFont(AppTheme.TITLE_FONT);
+        titleLabel.setForeground(AppTheme.PRIMARY);
+        titleLabel.setOpaque(true);
+        titleLabel.setBackground(AppTheme.BACKGROUND);
         titleLabel.setBorder(
                 BorderFactory.createEmptyBorder(20, 10, 15, 10)
         );
+        titleLabel.setToolTipText("Judul aplikasi Character Manager");
 
         add(titleLabel, BorderLayout.NORTH);
 
@@ -46,11 +48,15 @@ public class MainWindow extends JFrame {
                 new BoxLayout(characterPanel, BoxLayout.Y_AXIS)
         );
 
-        characterPanel.setBackground(Color.WHITE);
+        characterPanel.setBackground(AppTheme.BACKGROUND);
+        characterPanel.setOpaque(true);
+        characterPanel.setBorder(AppTheme.CARD_BORDER);
+        characterPanel.setToolTipText("Daftar seluruh karakter");
 
         JScrollPane scrollPane = new JScrollPane(characterPanel);
-
         scrollPane.setBorder(null);
+        scrollPane.setEnabled(true);
+        scrollPane.setToolTipText("Geser untuk melihat daftar karakter");
 
         add(scrollPane, BorderLayout.CENTER);
 
@@ -60,19 +66,23 @@ public class MainWindow extends JFrame {
                 SwingConstants.CENTER
         );
 
-        averageLevelLabel.setFont(
-                new Font("Arial", Font.BOLD, 14)
-        );
-
+        averageLevelLabel.setFont(AppTheme.GOLD_FONT);
+        averageLevelLabel.setForeground(AppTheme.GOLD);
+        averageLevelLabel.setOpaque(true);
+        averageLevelLabel.setBackground(AppTheme.BACKGROUND);
         averageLevelLabel.setBorder(
                 BorderFactory.createEmptyBorder(15, 10, 15, 10)
+        );
+        averageLevelLabel.setToolTipText(
+                "Menampilkan rata-rata level karakter"
         );
 
         add(averageLevelLabel, BorderLayout.SOUTH);
 
         displayCharacters();
 
-        setSize(700, 500);
+        pack();
+        setMinimumSize(new Dimension(700, 500));
         setLocationRelativeTo(null);
         setVisible(true);
     }
@@ -94,12 +104,15 @@ public class MainWindow extends JFrame {
                     + " | HP: " + character.getHitPoints()
             );
 
-            characterLabel.setFont(
-                    new Font("Arial", Font.PLAIN, 16)
+            characterLabel.setFont(AppTheme.NORMAL_FONT);
+            characterLabel.setForeground(AppTheme.TEXT);
+            characterLabel.setOpaque(true);
+            characterLabel.setBackground(
+                    AppTheme.colorFor(character.getType())
             );
-
-            characterLabel.setBorder(
-                    BorderFactory.createEmptyBorder(5, 15, 5, 10)
+            characterLabel.setBorder(AppTheme.CARD_BORDER);
+            characterLabel.setToolTipText(
+                    "Karakter: " + character.getName()
             );
 
             characterLabel.setAlignmentX(Component.LEFT_ALIGNMENT);

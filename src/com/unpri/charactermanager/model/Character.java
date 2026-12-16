@@ -7,6 +7,10 @@ package com.unpri.charactermanager.model;
  */
 public class Character {
 
+    // Konstanta batas level
+    public static final int MIN_LEVEL = 1;
+    public static final int MAX_LEVEL = 99;
+
     private String name;
     private CharacterType type;
     private int level;
@@ -18,7 +22,7 @@ public class Character {
     public Character(String name, CharacterType type) {
         this.name = name;
         this.type = type;
-        this.level = 1;
+        this.level = MIN_LEVEL;
         this.hitPoints = 100;
         this.attack = 10;
         this.mana = 0;
@@ -34,10 +38,20 @@ public class Character {
     ) {
         this.name = name;
         this.type = type;
-        this.level = level;
+        setLevel(level);
         this.hitPoints = hitPoints;
         this.attack = attack;
         this.mana = 0;
+    }
+
+    // Memeriksa batas level
+    private void validateLevel(int level) {
+        if (level < MIN_LEVEL || level > MAX_LEVEL) {
+            throw new IllegalArgumentException(
+                "Level harus antara " + MIN_LEVEL
+                + " sampai " + MAX_LEVEL
+            );
+        }
     }
 
     // Mengambil nama karakter
@@ -64,6 +78,7 @@ public class Character {
     }
 
     public void setLevel(int level) {
+        validateLevel(level);
         this.level = level;
         this.hitPoints = 100 + (level - 1) * 20;
         this.attack = 10 + (level - 1) * 5;
