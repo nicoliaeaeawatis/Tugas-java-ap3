@@ -50,13 +50,8 @@ public class Main {
                     new Character("Raven",
                             CharacterType.ASSASSIN, 1, 100, 50));
 
-            // Mengirim data karakter ke MainWindow
-
-            MainWindow window = new MainWindow(
-                    manager.getAllCharacters()
-            );
-
-            window.setVisible(true);
+            // Mengirim CharacterManager ke MainWindow
+            new MainWindow(manager);
 
         });
     }
