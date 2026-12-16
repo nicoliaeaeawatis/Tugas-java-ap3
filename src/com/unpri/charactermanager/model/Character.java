@@ -109,12 +109,27 @@ public class Character {
 
     // Menampilkan informasi karakter
     @Override
-    public String toString() {
-        return "Character{name='" + name
-            + "', type=" + type
-            + ", level=" + level
-            + ", hitPoints=" + hitPoints
-            + ", attack=" + attack
-            + ", mana=" + mana + "}";
+public boolean equals(Object obj) {
+
+    if (this == obj) {
+        return true;
     }
+
+    if (!(obj instanceof Character)) {
+        return false;
+    }
+
+    Character other = (Character) obj;
+
+    if (name == null) {
+        return other.name == null;
+    }
+
+    return other.name != null && name.equalsIgnoreCase(other.name);
+}
+
+@Override
+public int hashCode() {
+    return name == null ? 0 : name.toLowerCase(java.util.Locale.ROOT).hashCode();
+}
 }

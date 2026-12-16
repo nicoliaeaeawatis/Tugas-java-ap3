@@ -2,6 +2,7 @@
 package com.unpri.charactermanager.model;
 
 import java.util.ArrayList;
+import java.util.List;
 
 public class CharacterManager {
 
@@ -75,4 +76,20 @@ public class CharacterManager {
 
         return (double) total / characters.size();
     }
+    public List<Character> findByType(CharacterType type) {
+
+    List<Character> result = new ArrayList<>();
+
+    if (type == null) {
+        return result;
+    }
+
+    for (Character character : characters) {
+        if (character.getType() == type) {
+            result.add(character);
+        }
+    }
+
+    return result;
+}
 }
